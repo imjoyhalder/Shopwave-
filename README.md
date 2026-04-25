@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ShopWave — Premium Tech E-Commerce Store
 
-## Getting Started
+A modern e-commerce application built with Next.js 16 (App Router), Firebase Authentication, and Tailwind CSS.
 
-First, run the development server:
+## Project Description
+
+ShopWave is a premium electronics and gadgets store where users can browse products, view detailed specs, and manage their own listings. It features a polished, responsive UI with public and protected pages powered by Firebase Authentication.
+
+## Key Features
+
+- **Landing Page** with 6 sections: Hero, Featured Products, Categories, Why Choose Us, Testimonials, Sale Banner
+- **Product Listing** with real-time search + 3 filter types (category, price range, rating) and sorting
+- **Product Details** with full specs, related products, and dynamic routing
+- **Firebase Authentication** — Email/Password + Google Sign-In
+- **Add Product** (protected) — form with inline validation and image preview
+- **Manage Products** (protected) — full table with View & Delete actions
+- **Responsive** across mobile, tablet, and desktop
+
+## Tech Stack
+
+- **Next.js 16** (App Router, TypeScript)
+- **Firebase** (Authentication)
+- **Tailwind CSS v4**
+- **Lucide React** (icons)
+- **React Hot Toast** (notifications)
+
+## Setup & Installation
+
+### 1. Clone & Install
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd shopwave
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Firebase Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Go to [Firebase Console](https://console.firebase.google.com/)
+2. Create a new project
+3. Enable **Authentication** → Sign-in methods → Enable **Email/Password** and **Google**
+4. Go to Project Settings → Your Apps → Add a Web App
+5. Copy your config values
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Environment Variables
 
-## Learn More
+Edit `.env.local` with your Firebase credentials:
 
-To learn more about Next.js, take a look at the following resources:
+```env
+NEXT_PUBLIC_FIREBASE_API_KEY=...
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=...
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=...
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=...
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=...
+NEXT_PUBLIC_FIREBASE_APP_ID=...
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Run Development Server
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm dev
+```
 
-## Deploy on Vercel
+Open [http://localhost:3000](http://localhost:3000)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Route Summary
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Route | Access | Description |
+|-------|--------|-------------|
+| `/` | Public | Landing page with hero, featured products, and sections |
+| `/items` | Public | Product listing with search and filters |
+| `/items/[id]` | Public | Product detail page with specs and related items |
+| `/about` | Public | About page with team and company story |
+| `/login` | Public | Sign in / Register (email + Google) |
+| `/items/add` | Protected | Add a new product (requires login) |
+| `/items/manage` | Protected | View and delete products (requires login) |
+
+## Deployment (Vercel)
+
+1. Push to GitHub
+2. Import project in [Vercel](https://vercel.com)
+3. Add all `NEXT_PUBLIC_FIREBASE_*` environment variables in Vercel dashboard
+4. Deploy!
