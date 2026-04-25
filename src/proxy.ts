@@ -1,16 +1,7 @@
-/**
- * src/proxy.ts — Next.js 16 proxy (replaces middleware.ts)
- *
- * Runs on the edge before every matched request.  Responsibilities:
- *  - Security response headers (CSP, XSS, clickjacking, etc.)
- *  - Soft auth-gate for protected routes: redirects to /login when no
- *    session cookie is present (hard guard is also enforced client-side)
- *  - Redirect authenticated users away from /login back to /
- */
+
 
 import { NextRequest, NextResponse } from "next/server";
 
-// ─── Constants ────────────────────────────────────────────────────────────────
 
 /** Cookie name written after a successful Firebase sign-in. */
 const SESSION_COOKIE = "sw_session";
@@ -63,17 +54,10 @@ export const proxy = (req: NextRequest): NextResponse => {
   return addSecurityHeaders(NextResponse.next());
 };
 
-// ─── Route matcher ────────────────────────────────────────────────────────────
 
 export const config = {
   matcher: [
-    /*
-     * Match all paths except:
-     *  - _next/static  (static assets)
-     *  - _next/image   (image optimisation)
-     *  - favicon.ico
-     *  - public files (png, jpg, svg, …)
-     */
+    
     "/((?!_next/static|_next/image|favicon\\.ico|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp|woff2?|ttf|eot)).*)",
   ],
 };

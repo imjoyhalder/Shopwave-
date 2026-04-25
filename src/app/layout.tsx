@@ -19,10 +19,14 @@ const michroma = Michroma({
 });
 
 export const metadata: Metadata = {
-  title: "ShopWave — Premium Tech Store",
-  description:
-    "Discover the latest in electronics, audio, wearables, and gaming. Premium tech at unbeatable prices.",
+  title: "ShopWave",
+  description: "Discover the latest in electronics, audio, wearables, and gaming. Premium tech at unbeatable prices.",
+  icons: {
+    icon: "/powersync.svg", // Points to public/favicon.ico
+    
+  }
 };
+
 
 export default function RootLayout({
   children,
